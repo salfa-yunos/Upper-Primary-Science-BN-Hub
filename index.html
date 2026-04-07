@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SciTeach Pro — Brunei Primary Science</title>
+<meta name="description" content="Brunei Primary Science teaching app for Year 4, 5, 6"/>
+<meta name="theme-color" content="#0f2027"/>
+<link rel="manifest" href="#" id="manifest-placeholder"/>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;700&family=Courier+Prime:wght@400;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0d1b26;font-family:'DM Sans',sans-serif;color:#d0e8f5;min-height:100vh;display:flex}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:#0f2027}
+::-webkit-scrollbar-thumb{background:#2a4a5e;border-radius:3px}
+aside{width:210px;min-height:100vh;background:#0f2027;display:flex;flex-direction:column;padding:20px 0;border-right:1px solid #1e3a4a;flex-shrink:0;position:fixed;top:0;left:0;height:100vh;overflow-y:auto;z-index:100}
+main{flex:1;padding:28px 32px;overflow-y:auto;margin-left:210px;min-height:100vh}
+.brand{padding:0 18px 22px;border-bottom:1px solid #1e3a4a}
+.brand-sub{font-size:10px;letter-spacing:3px;color:#4ecdc4;font-family:'Courier Prime',monospace;margin-bottom:3px}
+.brand-name{font-size:17px;font-weight:800;color:#fff;font-family:'Playfair Display',serif;line-height:1.2}
+.brand-name span{color:#4ecdc4}
+.brand-year{font-size:10px;color:#7a9db5;margin-top:5px;letter-spacing:1px}
+nav{flex:1;padding:14px 0}
+.nav-btn{width:100%;text-align:left;padding:11px 18px;background:transparent;border:none;color:#a0c4d8;font-family:'DM Sans',sans-serif;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:9px;border-radius:0;transition:all 0.18s}
+.nav-btn:hover{background:#1e3a4a22;color:#fff}
+.nav-btn.active{background:linear-gradient(90deg,#4ecdc4,#44a8a0);color:#0f2027;font-weight:700;border-radius:0 20px 20px 0;margin-right:10px}
+.nav-footer{padding:14px 18px;border-top:1px solid #1e3a4a;font-size:10px;color:#4a6a7a;line-height:1.5}
+.card{background:#162535;border:1px solid #1e3a4a;border-radius:12px;padding:18px}
+.badge{border-radius:20px;padding:2px 9px;font-size:10px;font-weight:700;letter-spacing:0.5px;display:inline-block}
+.btn{border:none;border-radius:8px;padding:9px 18px;font-weight:700;font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:opacity 0.15s}
+.btn:hover{opacity:0.85}
+.btn-primary{background:linear-gradient(135deg,#4ecdc4,#44a8a0);color:#0f2027}
+.btn-ghost{background:transparent;border:1px solid #2a4a5e;color:#7a9db5}
+.btn-ghost:hover{border-color:#4ecdc4;color:#4ecdc4}
+.section-label{font-size:10px;letter-spacing:3px;color:#4ecdc4;margin-bottom:6px}
+.page-title{font-size:26px;font-weight:900;color:#fff;font-family:'Playfair Display',serif;line-height:1.1}
+.page-sub{color:#7a9db5;font-size:13px;margin-top:5px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{padding:11px 13px;text-align:left;color:#4ecdc4;font-family:'Courier Prime',monospace;font-size:10px;letter-spacing:1px;border-bottom:2px solid #1e3a4a;background:#0f2027}
+td{padding:9px 13px;border-bottom:1px solid #1e3a4a;vertical-align:top}
+tr:nth-child(even){background:#162535}
+tr:nth-child(odd){background:#12202e}
+.tag-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.lesson-content{white-space:pre-wrap;font-size:12px;line-height:1.85;font-family:'DM Sans',sans-serif;color:#d0e8f5}
+.lesson-content h2{color:#4ecdc4;font-size:14px;margin:18px 0 6px;letter-spacing:1px}
+.lesson-content h3{color:#ffd93d;font-size:13px;margin:14px 0 5px}
+.lesson-content strong{color:#fff}
+.year-pill{padding:7px 18px;border-radius:20px;border:1px solid #2a4a5e;background:transparent;color:#7a9db5;font-weight:700;cursor:pointer;font-size:13px;transition:all 0.15s}
+.year-pill.active{border-color:#4ecdc4;background:#4ecdc4;color:#0f2027}
+.topic-card{cursor:pointer;transition:border-color 0.18s,transform 0.15s}
+.topic-card:hover{border-color:#4ecdc4;transform:translateY(-2px)}
+.offline-badge{position:fixed;bottom:12px;right:12px;background:#162535;border:1px solid #1e3a4a;border-radius:20px;padding:6px 14px;font-size:10px;color:#a8ff78;display:flex;align-items:center;gap:5px;z-index:999}
+.install-bar{background:linear-gradient(135deg,#4ecdc4,#44a8a0);padding:10px 24px;display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#0f2027;font-weight:700}
+.scrollable{max-height:560px;overflow-y:auto}
+select{background:#0f2027;border:1px solid #2a4a5e;border-radius:6px;color:#fff;padding:7px 10px;font-size:12px;font-family:'DM Sans',sans-serif}
+input[type=range]{accent-color:#4ecdc4;width:100%}
+.quiz-q{background:#0f2027;border:1px solid #1e3a4a;border-radius:8px;padding:14px;margin-bottom:12px}
+.quiz-q .q-num{color:#4ecdc4;font-size:10px;font-weight:700;letter-spacing:1px;margin-bottom:6px}
+.quiz-q .q-text{color:#fff;font-size:13px;font-weight:600;margin-bottom:10px}
+.quiz-opt{padding:7px 12px;border-radius:6px;border:1px solid #2a4a5e;margin-bottom:5px;cursor:pointer;font-size:12px;color:#a0c4d8;transition:all 0.15s}
+.quiz-opt:hover{border-color:#4ecdc4;color:#fff}
+.quiz-opt.correct{background:#a8ff7822;border-color:#a8ff78;color:#a8ff78}
+.quiz-opt.wrong{background:#ff6b9d22;border-color:#ff6b9d;color:#ff6b9d}
+.quiz-opt.reveal{background:#4ecdc422;border-color:#4ecdc4;color:#4ecdc4}
+.progress-bar{height:4px;background:#1e3a4a;border-radius:2px;margin-top:8px}
+.progress-fill{height:100%;background:linear-gradient(90deg,#4ecdc4,#44a8a0);border-radius:2px;transition:width 0.3s}
+@media print{aside,.offline-badge,.install-bar,.no-print{display:none!important}main{margin-left:0!important;padding:12px}body{background:#fff;color:#000}.card{background:#fff;border:1px solid #ccc}.lesson-content{color:#000}.lesson-content h2{color:#006666}.lesson-content h3{color:#aa7700}}
+</style>
+</head>
+<body>
+
+<div class="offline-badge">🟢 Fully Offline</div>
+
+<div id="install-bar" style="display:none" class="install-bar">
+  📲 Install this app on your device for instant access — 
+  <button onclick="installApp()" style="background:#0f2027;border:none;border-radius:6px;padding:5px 14px;color:#4ecdc4;font-weight:700;cursor:pointer;font-size:12px">Install Now</button>
+  <button onclick="document.getElementById('install-bar').style.display='none'" style="background:transparent;border:none;color:#0f2027;cursor:pointer;margin-left:8px;font-size:18px">×</button>
+</div>
+
+<aside>
+  <div class="brand">
+    <div class="brand-sub">BRUNEI MoE</div>
+    <div class="brand-name">SciTeach<br><span>Pro</span></div>
+    <div class="brand-year">Year 4 · 5 · 6 · Offline</div>
+  </div>
+  <nav>
+    <button class="nav-btn active" onclick="showPage('dashboard')">🏠 Dashboard</button>
+    <button class="nav-btn" onclick="showPage('sow')">📅 Scheme of Work</button>
+    <button class="nav-btn" onclick="showPage('lesson')">📝 Lesson Plans</button>
+    <button class="nav-btn" onclick="showPage('quiz')">❓ Quiz</button>
+    <button class="nav-btn" onclick="showPage('resources')">📚 Resources</button>
+  </nav>
+  <div class="nav-footer">
+    Aligned with<br>BTS-TPA 2.0 &<br>Lesson Scrutiny 2025<br><br>
+    ✅ Fully Offline<br>📖 All content pre-loaded
+  </div>
+</aside>
+
+<main id="main-content">
+  <!-- Content injected by JS -->
+</main>
+
+<script>
+// ═══════════════════════════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════════════════════════
+
+const SYLLABUS = {
+  4: [
+    {
+      topic:"1.1 Living Things",theme:"Theme 1: Variety & Classification",
+      subtopics:["Basic life processes","Basic needs of living things","Human body sections & sense organs","External parts of a flowering plant"],
+      objectives:["Recognise that living things have basic life processes: movement, feeding, growth, reproduction, response","Recognise that animals need food, air and water; plants need air, water and light","Locate the five sense organs and relate them to the senses","Draw and identify the main external parts of a local flowering plant"],
+      weeks:[1,2]
+    },
+    {
+      topic:"1.1 Variety & Classification of Living Things",theme:"Theme 1: Variety & Classification",
+      subtopics:["Variety of organisms in local environment","Similarities and differences among pupils"],
+      objectives:["List and identify a variety of common living things in the local environment","Recognise similarities and differences among pupils in the class"],
+      weeks:[3,4]
+    },
+    {
+      topic:"1.1.3 Classification of Living Things",theme:"Theme 1: Variety & Classification",
+      subtopics:["Grouping living things","Observable external similarities & differences","Plants: trees, shrubs, herbs; Animals: vertebrates & invertebrates"],
+      objectives:["Recognise the need to classify living things","Identify and classify organisms based on observable external similarities and differences","Use various features to reclassify an assortment of organisms"],
+      weeks:[5,6]
+    },
+    {
+      topic:"1.2 Variety of Materials & Properties",theme:"Theme 1: Variety & Classification",
+      subtopics:["Types of materials: plastic, wood, rubber, fabric, ceramics, glass, metal","Properties: hardness, strength, flexibility, ability to float, solubility"],
+      objectives:["Infer that a variety of materials exists and recognise the need to classify them","Recognise and name common types of materials","Use senses to recognise similarities and differences based on properties","Relate the use of wood, metal, plastic, fabric and rubber to their properties"],
+      weeks:[7,8]
+    },
+    {
+      topic:"2.1 What Is Energy?",theme:"Theme 2: Energy & Forces",
+      subtopics:["Forms of energy: heat, light, sound, electrical, stored, movement","Energy conversion"],
+      objectives:["Recognise that energy makes things work or move","State that living things need energy for life processes","Demonstrate examples of various forms of energy","State that energy can be converted from one form to another"],
+      weeks:[9]
+    },
+    {
+      topic:"2.2 Heat",theme:"Theme 2: Energy & Forces",
+      subtopics:["Sources of heat: sun, burning, friction, electricity","Temperature and thermometers","Flow of heat","Good and poor conductors of heat"],
+      objectives:["State that the sun is the main source of heat energy","Demonstrate other sources of heat: burning, friction, electricity","Use a thermometer to measure temperature in degrees Celsius","Relate change in temperature to heat gain or loss","Classify objects as good or poor conductors of heat"],
+      weeks:[10,11,12]
+    },
+    {
+      topic:"3.1 Life Cycle of Plants",theme:"Theme 3: Cycles",
+      subtopics:["Stages of life cycle of a flowering plant","Germination, seedling, adult, flower, fruit, seed dispersal","Plants that grow without seeds"],
+      objectives:["Investigate the main stages in the life cycle of a named flowering plant","Record observable changes in a diary","List two external conditions for healthy plant growth","List three examples of plants that can grow without seeds"],
+      weeks:[13,14,15]
+    },
+    {
+      topic:"3.4 Water",theme:"Theme 3: Cycles",
+      subtopics:["States of water: solid, liquid, gas","Changes of state: melting, freezing, boiling, condensation","Water as a solvent","The water cycle"],
+      objectives:["State that water exists in three states","Observe and state the processes involved in changes of state","Recognise that some substances dissolve in water to form a solution","Describe briefly the processes in the water cycle"],
+      weeks:[16,17,18,19]
+    },
+    {
+      topic:"4.1.1 Healthy Body & Habits",theme:"Theme 4: Personal Health & Environment",
+      subtopics:["Dental health","Healthy and unhealthy teeth","Balanced diet: carbohydrates, fats, protein, vitamins, minerals","Effects of unbalanced diet","Exercise"],
+      objectives:["Relate and engage in personal health care including dental health, exercise and healthy diet","Identify the four main types of teeth and infer their functions","Differentiate between healthy and unhealthy teeth","Classify food into carbohydrates, fats, protein, vitamins and minerals","Describe two effects of an unbalanced diet such as obesity and diabetes"],
+      weeks:[20,21,22,23]
+    },
+    {
+      topic:"5.1 Living Systems of the Human Body",theme:"Theme 5: Systems",
+      subtopics:["Digestive system: mouth, gullet, stomach, small intestine, large intestine, rectum","Transport system: heart, blood, blood vessels","Breathing system: windpipe, lungs","Movement system: skeleton and muscles","Nervous system: brain, spinal cord, nerves, sense organs"],
+      objectives:["Identify the main parts of the digestive system and state its gross function","Identify the main parts of the transport system and state its gross function","Investigate differences between air breathed in and breathed out","State that the movement system consists of the skeleton and muscles","State that the nervous system controls the other systems"],
+      weeks:[24,25,26,27,28]
+    },
+  ],
+  5: [
+    {
+      topic:"1.1.3 Classification of Living Things",theme:"Theme 1: Variety & Classification",
+      subtopics:["Fungi and microorganisms","Classifying plants, animals, fungi, microorganisms","Insects, fish, amphibians, reptiles, birds, mammals","Simple dichotomous keys"],
+      objectives:["Recognise the existence of fungi and microorganisms as two further groups","Classify organisms as plants, animals, fungi and microorganisms","Identify gross external characteristics and classify vertebrate groups","Use a simple key to place an organism in its correct group"],
+      weeks:[1,2,3,4]
+    },
+    {
+      topic:"1.2.2 Classification of Materials",theme:"Theme 1: Variety & Classification",
+      subtopics:["Properties: colour, texture, transparency, heat conductivity, magnetism","Uses of wood, metal, plastic, glass, rubber"],
+      objectives:["Group materials based on common observable properties","Relate the use of wood, metal, plastic, glass and rubber to their properties"],
+      weeks:[5,6]
+    },
+    {
+      topic:"1.3 Variety & Adaptation",theme:"Theme 1: Variety & Classification",
+      subtopics:["Local environments and the organisms found in them","Adaptations: gills, webbed feet, claws, suckers"],
+      objectives:["Recognise a variety of local environments and the variety of organisms found in them","Infer how organisms are suitable for living in different environments"],
+      weeks:[7]
+    },
+    {
+      topic:"2.3 Light",theme:"Theme 2: Energy & Forces",
+      subtopics:["Sources of light: sun, fire, electric bulb, torch","Light travels in a straight line","Shadow formation","Reflection of light","Transparent, translucent and opaque materials","White light and the seven colours"],
+      objectives:["State that the sun is the main source of light energy","Infer that light travels in a straight line","Demonstrate and explain how a shadow is formed","Infer that light can be reflected and identify objects that reflect light","Classify materials as transparent, translucent and opaque","Recognise that white light is a combination of seven visible colours"],
+      weeks:[8,9,10,11]
+    },
+    {
+      topic:"2.4 Sound",theme:"Theme 2: Energy & Forces",
+      subtopics:["Sound produced by vibrations","Sound travels through solids, liquids and gases","Loudness and pitch","Distance and sound"],
+      objectives:["Demonstrate how sound is produced and relate sound to vibrations","State that sound can be heard when vibrations enter our ears","Relate loud sound to more energy","Infer that sound travels through solids, liquids and gases"],
+      weeks:[12,13]
+    },
+    {
+      topic:"2.6 Force & Movement",theme:"Theme 2: Energy & Forces",
+      subtopics:["Effects of force: speed, direction, shape","Force of gravity, elastic force, frictional force, magnetic force","Friction: definition, effects, comparison of materials"],
+      objectives:["Demonstrate the effects of a force: change in speed, direction and shape","Demonstrate different types of forces","State that friction is a force that acts against movement","Investigate and compare frictional force of different materials"],
+      weeks:[14,15,16]
+    },
+    {
+      topic:"2.7 Magnets",theme:"Theme 2: Energy & Forces",
+      subtopics:["Properties of a bar magnet: poles, north-south direction, attraction/repulsion","Magnetic and non-magnetic materials","Making a magnet","Uses of magnets"],
+      objectives:["Investigate some properties of a bar magnet","Infer that magnets will only attract magnetic materials","Make a magnet using the stroking method and the electrical method","List some common uses of magnets"],
+      weeks:[17,18,19]
+    },
+    {
+      topic:"3.2 Life Cycle of Animals",theme:"Theme 3: Cycles",
+      subtopics:["Life cycle of a named animal: egg, larva, adult","Comparing life cycles: mammal, amphibian, fish, reptile, bird, insect","External factors for completion of life cycle"],
+      objectives:["Investigate the main stages in the life cycle of a named animal","Observe the changes in each stage and record in a diary","Make simple comparisons of life cycles across animal groups","State that offspring closely resemble their parents"],
+      weeks:[20,21,22]
+    },
+    {
+      topic:"4.1.2 Infectious Disease",theme:"Theme 4: Personal Health & Environment",
+      subtopics:["Microorganisms that cause illness","Modes of transmission: air, water, food, animals, contact","Examples: Influenza, Cholera, Malaria, Red Eye","Prevention of infectious diseases"],
+      objectives:["Recognise that there are microorganisms which can cause illness","Relate the spread of three named common infectious diseases to modes of transmission","Outline ways to prevent the spread of named diseases","Recognise the importance of healthy habits to reduce infection"],
+      weeks:[23,24]
+    },
+    {
+      topic:"5.2 Living Systems of Plants",theme:"Theme 5: Systems",
+      subtopics:["Root system: tap root, fibrous root, root hairs","Shoot system: stem, leaf, flower, fruit, seeds","Photosynthesis process","Flower structures: sepals, petals, stamen, pistil","Fruits and seeds: fleshy, dry, one-seeded, multi-seeded"],
+      objectives:["Identify the two main systems of the plant: root and shoot","State the functions of the root system","Identify and state the gross function of each part of the shoot system","State that photosynthesis uses water, carbon dioxide and sunlight to produce food","Examine and draw the structures of a named flower","Classify a variety of local fruits"],
+      weeks:[25,26,27,28,29,30]
+    },
+  ],
+  6: [
+    {
+      topic:"2.5.1 Electrical Energy",theme:"Theme 2: Energy & Forces",
+      subtopics:["Electricity as a form of energy","Home appliances and energy conversions","Sources of electricity: power station, batteries, solar cells","Saving electricity"],
+      objectives:["State that electricity is a form of energy","List home appliances that use electricity and trace energy conversions","List sources of electricity: power station, batteries (dry cells and solar cells)","Suggest ways of saving electricity at home and school"],
+      weeks:[1,2]
+    },
+    {
+      topic:"2.5.2 Electric Circuits",theme:"Theme 2: Energy & Forces",
+      subtopics:["Simple circuit: battery, bulb, wires","Complete circuit","Simple switch","Circuit symbols","Series circuits: increasing bulbs and batteries"],
+      objectives:["Set up a simple electric circuit using a battery, a bulb and wires","Recognise that electricity can only flow in a complete circuit","Construct a simple switch and set up a circuit including the switch","Use symbols to represent components in a simple electric circuit","Investigate effects of increasing the number of bulbs and batteries in series"],
+      weeks:[3,4]
+    },
+    {
+      topic:"2.5.3 Conductors & Non-Conductors",theme:"Theme 2: Energy & Forces",
+      subtopics:["Testing circuit to identify conductors and non-conductors","Definition of conductors and non-conductors","Electrical safety precautions"],
+      objectives:["Set up an electric circuit to identify materials as conductors and non-conductors","Define conductors as materials that allow electricity to pass through","Define non-conductors as materials that do not allow electricity to pass through","Show awareness of safety precautions when using home electrical appliances"],
+      weeks:[5,6]
+    },
+    {
+      topic:"3.3.1 The Earth and the Sun",theme:"Theme 3: Cycles — Planets & Solar System",
+      subtopics:["Night and day — Earth's rotation","One rotation = 24 hours","Sun rises in the east, sets in the west","Earth's rotation and revolution","Earth's orbit and the calendar"],
+      objectives:["Explain and demonstrate the occurrence of night and day due to Earth's rotation on its axis","State that each rotation of the Earth takes 24 hours","State that the sun rises in the east and sets in the west","Demonstrate that as the Earth rotates, it simultaneously revolves around the sun","Relate the orbit of the Earth around the sun to the number of days in our calendar"],
+      weeks:[7,8]
+    },
+    {
+      topic:"3.3.2 The Moon and the Earth",theme:"Theme 3: Cycles — Planets & Solar System",
+      subtopics:["Moon revolves around Earth — 28 days","Phases of the moon: full, new, half, crescent","Observing and recording moon phases"],
+      objectives:["State that the moon revolves around the Earth and each revolution takes approximately 28 days","Relate the phases of the moon to its movement around the Earth","Observe and record the phases of the moon"],
+      weeks:[9]
+    },
+    {
+      topic:"3.3.3 Our Solar System",theme:"Theme 3: Cycles — Planets & Solar System",
+      subtopics:["Sun, Earth and moon as part of Solar System","Sun as a star: heat and light","Size of sun relative to Earth; distance","8 planets: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune","Asteroids and comets","Conditions for life on Earth"],
+      objectives:["State that the sun, Earth and moon are part of the Solar System","State that the sun is a star that gives out heat and light energy","Relate the size of the sun to that of the Earth and state the distance","State that there are eight planets in the solar system revolving around the sun","Make a model of the solar system showing relative positions of the planets","State that other objects such as asteroids and comets appear in cycles","Recognise that life exists on Earth because of its position from the sun and its atmosphere"],
+      weeks:[10,11]
+    },
+    {
+      topic:"3.4.4 Conservation of Water",theme:"Theme 3: Cycles — Water",
+      subtopics:["Importance of water","Uses of water: drinking, domestic, agriculture, hydro-electricity, recreation","Conserving water — examples and ways"],
+      objectives:["Show understanding of the importance of water","Identify uses of water including drinking, domestic use, agriculture, hydro-electricity and recreation","Show understanding of the importance of conserving water and give examples"],
+      weeks:[12]
+    },
+    {
+      topic:"4.1.3 Drugs",theme:"Theme 4: Personal Health & Environment",
+      subtopics:["Medicinal vs harmful drugs","Antibiotics taken as prescribed","Alcohol, cigarettes, illicit drugs — harm to the body","Healthy habits to reduce infection","Passive smoking","Drug trafficking and consequences","Alcohol: health, religious, social and cultural perspectives"],
+      objectives:["Differentiate between medicinal drugs and harmful drugs","Be aware that medicines such as antibiotics should be taken as prescribed","Recognise that alcohol, cigarettes and illicit drugs can harm the body","Recognise the importance of healthy habits such as cleaning body parts","Recognise that passive smoking is harmful","Be aware of the presence and consequences of drug trafficking","Discuss why alcohol is harmful from health, religious, social and cultural perspectives"],
+      weeks:[13,14,15]
+    },
+    {
+      topic:"4.2 Health and the Environment",theme:"Theme 4: Personal Health & Environment",
+      subtopics:["Environment: space and conditions","Natural vs human-influenced changes","Changes that harm environment and health","Pollution examples: oil spills, haze, garbage","Science and technology protecting the environment","Conserving natural resources: water, fuel, rainforests"],
+      objectives:["Recognise that the environment includes space and conditions","State that the environment can change naturally or be influenced by humans","Recognise that changes in the environment can harm the environment and personal health","Give examples of how pollution creates health problems and damages the environment","Engage in care and protection of the local environment","Identify three ways science and technology can protect and improve the environment","Be aware of the need to conserve natural resources: water, fuel and rainforests"],
+      weeks:[16,17,18,19]
+    },
+    {
+      topic:"5.3.1 Electrical System",theme:"Theme 5: Systems — Man-Made Systems",
+      subtopics:["Electrical system: parts joined to perform a function","Models: bulb circuit, buzzer circuit, motor circuit","Household circuits linked to simple electrical systems"],
+      objectives:["Understand that an electrical system consists of different electrical parts joined to perform a function","Construct two models of simple electrical systems using basic components","Relate the parts of a simple household circuit to a simple electrical system"],
+      weeks:[20,21]
+    },
+    {
+      topic:"5.3.2 Mechanical System",theme:"Theme 5: Systems — Man-Made Systems",
+      subtopics:["Mechanical system: parts joined to perform a function","Models: pulley, windmill, parachute, sailing boat, inclined plane"],
+      objectives:["Understand that a mechanical system consists of different mechanical parts joined to perform a function","Construct two models of simple mechanical systems"],
+      weeks:[22,23]
+    },
+    {
+      topic:"5.3.3 Machines",theme:"Theme 5: Systems — Man-Made Systems",
+      subtopics:["Machines make work easier","Simple machines: lever, pulley, wheel & axle, inclined plane, gears, wedge, screw","Machines consist of one or more systems","Everyday machines: bicycle, hand drill, clock, lawn mower, windmill, crane, projector"],
+      objectives:["Recognise that a machine makes work easier","Manipulate simple machines to determine their uses","State that a machine consists of one or more systems","Identify simple machines in everyday systems such as bicycle, hand drill and crane"],
+      weeks:[24,25]
+    },
+  ]
+};
+
+// ═══════════════════════════════════════════════════════════════
+// PRE-LOADED LESSON CONTENT
+// ═══════════════════════════════════════════════════════════════
+
+function buildLesson(t, yr) {
+  return `═══════════════════════════════════════════
+DAY 1 LESSON PLAN  (1 hour 30 minutes)
+═══════════════════════════════════════════
+
+SUBJECT: Science   |   YEAR: ${yr}   |   TOPIC: ${t.topic}
+THEME: ${t.theme}
+DURATION: 1 hour 30 minutes
+
+──────────────────────────────────────────
+LEARNING OBJECTIVES
+──────────────────────────────────────────
+By the end of Day 1, pupils should be able to:
+${t.objectives.slice(0,3).map((o,i)=>`  ${i+1}. ${o}`).join('\n')}
+
+──────────────────────────────────────────
+STEPS TO SUCCESS (Student-Friendly "I Can" Statements)
+──────────────────────────────────────────
+★ I can explain what ${t.topic.toLowerCase().replace(/\d+\.\d+\s*/,'')} means in my own words.
+★ I can identify and name the key parts / terms related to this topic.
+★ I can complete the activity correctly and explain my thinking.
+★ I can answer questions about ${t.subtopics[0]}.
+
+──────────────────────────────────────────
+RESOURCES
+──────────────────────────────────────────
+• Teacher laptop + projector (PowerPoint / images)
+• Whiteboard and markers
+• Printed worksheet (differentiated: Tier 1 / 2 / 3)
+• Science textbook / reference cards
+• Real objects or pictures related to: ${t.subtopics.join(', ')}
+• Word cards for key vocabulary
+
+──────────────────────────────────────────
+ICT INTEGRATION (1 teacher laptop + projector only)
+──────────────────────────────────────────
+• Display images, diagrams, and video clips via projector
+• Show a short YouTube clip (2–3 mins) as a starter hook
+• Use digital timer for activities (visible on screen)
+• Display differentiated activity instructions for each tier
+
+──────────────────────────────────────────
+LESSON FLOW
+──────────────────────────────────────────
+
+PRE-LESSON AfL HOOK (5 minutes)
+─────────────────────────────────
+Strategy: "What Do You Know?" card sort
+• As pupils enter, each picks up a card with a key word from: ${t.subtopics.slice(0,2).join(' / ')}
+• Pupils write ONE thing they already know on a sticky note
+• Teacher scans sticky notes to gauge prior knowledge and adjust pace
+• AfL Purpose: baseline assessment before teaching begins
+
+STARTER — Engaging Hook (10 minutes)
+──────────────────────────────────────
+• Project a striking image or short video clip related to: ${t.topic}
+• Pose the mystery question: "What do you think is happening here? Why?"
+• Think-Pair-Share: pupils discuss with partner (1 min) → share with class
+• Teacher records 3–4 pupil responses on the board — revisit at plenary
+• Link to real life in Brunei / pupils' everyday experience
+
+MAIN INPUT — Teacher Explanation & Modelling (30 minutes)
+───────────────────────────────────────────────────────────
+
+KEY VOCABULARY (introduce at start — display on projector throughout):
+${t.subtopics.map(s => `• ${s}`).join('\n')}
+
+Step 1 — Introduce the concept
+  Teacher explains the core idea using simple, clear language.
+  Use the projector to show a labelled diagram or image.
+  Ask: "Has anyone seen this before? Where?"
+
+Step 2 — Modelling (I do)
+  Teacher demonstrates the concept / process step by step.
+  Think aloud: narrate every action — "Now I am doing this because..."
+  Highlight the key vocabulary on the board as you go.
+
+Step 3 — Common Misconceptions — Address directly:
+  ⚠ Misconception 1: Pupils often confuse related concepts in this topic.
+    Clarification: Use a comparison or analogy to make the difference clear.
+  ⚠ Misconception 2: Pupils may not apply the concept accurately.
+    Clarification: Use a real-life Brunei example to anchor understanding.
+
+Step 4 — Guided Practice (We do together)
+  Work through one example as a class.
+  Cold-call using lolly sticks to check understanding at every step.
+  Rephrase pupil answers — model correct scientific language.
+
+BLOOM'S TAXONOMY QUESTIONING during Main Input:
+  🔵 Knowledge:     "What is...?"  "Name three examples of..."
+  🟢 Understanding: "Explain in your own words why..."
+  🟡 Application:   "How would you use this idea to..."
+  🟠 Analysis:      "What is the difference between... and...?"
+  🔴 Evaluation:    "Which is better and why...?"
+  🟣 Creation:      "Design / draw / plan your own..."
+
+──────────────────────────────────────────
+DIFFERENTIATED ACTIVITIES (30 minutes)
+──────────────────────────────────────────
+
+TIER 1 — Lower Ability (LA) — Scaffolded Support
+Task: Complete a structured worksheet with:
+  • Word bank provided for all answers
+  • Fill-in-the-blank sentences with first letters given
+  • Matching exercise: match key words to definitions
+  • Label a diagram using the word bank
+  • Sentence starter: "I think... because..."
+Support: Teacher or TA circulates; peer support from a buddy
+
+TIER 2 — Middle Ability (MA) — Standard Task
+Task:
+  • Short-answer questions based on the main input
+  • Complete a labelled diagram without a word bank
+  • Describe a process or observation in 3–4 sentences
+  • Apply learning to a new but similar example
+  • One explain-your-thinking question
+
+TIER 3 — Higher Ability (HA) — Challenge & HOTS
+Task:
+  • Answer application and analysis questions (no scaffolding)
+  • "What if...?" scenario question requiring evaluation
+  • Write a short explanation as if teaching a younger pupil
+  • Design a mini-investigation or suggest an improvement
+  • Extension: find a connection to another science topic
+
+──────────────────────────────────────────
+PLENARY — AfL (15 minutes)
+──────────────────────────────────────────
+Strategy: Exit Ticket + Traffic Lights
+  • Pupils answer 2 quick questions on a slip of paper:
+      Q1 (LOTS): State or name one thing from today's lesson.
+      Q2 (HOTS): Explain why or how — using a sentence.
+  • Pupils self-assess: 🔴 Not yet / 🟡 Nearly / 🟢 Got it!
+  • Teacher collects slips → use to plan Day 2 groupings
+  • Revisit the starter question: "Were your first ideas correct?"
+
+AfL EVIDENCE SUMMARY:
+  ✓ Sticky note pre-assessment at entry
+  ✓ Verbal responses during questioning
+  ✓ Observation of activity work (Tier completion)
+  ✓ Exit ticket written responses
+  ✓ Traffic light self-assessment
+
+
+
+═══════════════════════════════════════════
+DAY 2 LESSON PLAN  (1 hour)
+═══════════════════════════════════════════
+
+DURATION: 1 hour
+
+RECAP OF DAY 1 — AfL (10 minutes)
+───────────────────────────────────
+Strategy: "Tell Me Three" + Quick Quiz
+  • Pupils write 3 things they remember from Day 1 (no notes)
+  • Teacher shows 3 true/false statements on projector
+  • Hands-up / mini-whiteboard response — correct misconceptions immediately
+  • Use exit ticket data from Day 1 to address gaps
+
+──────────────────────────────────────────
+LEARNING OBJECTIVES — Day 2 (Building on Day 1)
+──────────────────────────────────────────
+By the end of Day 2, pupils should be able to:
+${t.objectives.slice(2).concat(t.objectives.slice(0,1)).slice(0,3).map((o,i)=>`  ${i+1}. ${o}`).join('\n')}
+  Focus: Apply, Analyse and Evaluate — HOTS emphasis
+
+──────────────────────────────────────────
+STEPS TO SUCCESS — Day 2
+──────────────────────────────────────────
+★ I can apply what I learned to a new situation.
+★ I can explain the reasons behind what I observed.
+★ I can evaluate and compare different examples.
+★ I can make connections between this topic and real life.
+
+MAIN INPUT — Deeper Learning (15 minutes)
+───────────────────────────────────────────
+• Recap key vocabulary — one pupil explains each term
+• Introduce a real-world application or extension of the concept
+• Show a diagram or scenario: "What is happening here? Explain."
+• Use higher-order questions — push for reasoning, not just answers
+• "What would happen if...?" — Guided class discussion
+
+──────────────────────────────────────────
+DIFFERENTIATED ACTIVITIES — Day 2 (25 minutes)
+──────────────────────────────────────────
+
+TIER 1 — LA — Applying with Support
+  • Illustrated scenario cards: read and circle the correct answer
+  • Sequence cards: put the process / steps in the correct order
+  • Sentence frames: "This is important because... / This tells us that..."
+  • Teacher-guided group — work together with teacher support
+
+TIER 2 — MA — Analysing
+  • Compare two examples: what is the same / different?
+  • Short written explanation of a process using scientific vocabulary
+  • Answer "why" and "how" questions about the topic
+  • Draw and label a diagram from memory with explanations
+
+TIER 3 — HA — Evaluating & Creating
+  • "Is this statement always, sometimes or never true?" — justify
+  • Write a paragraph evaluating the importance of this topic
+  • Design a simple investigation: what would you test and how?
+  • Make a real-world connection: how does this affect life in Brunei?
+  • Create a mind map linking this topic to other science themes
+
+──────────────────────────────────────────
+PLENARY — AfL Closure (10 minutes)
+──────────────────────────────────────────
+Strategy: "Ticket Out the Door" + Reflection
+  • Pupils complete: "Today I learned... / I am still wondering..."
+  • 2–3 pupils share with the class — celebrate growth
+  • Teacher reveals what was learned over both days
+  • Link forward: "Next lesson, we will..."
+  • Collect written work for marking and feedback
+
+──────────────────────────────────────────
+REFLECTION SECTION
+──────────────────────────────────────────
+
+A) EVALUATION (AfL Evidence Collected):
+  • Exit tickets from Day 1 analysed before Day 2
+  • Traffic light self-assessments reviewed
+  • Observation notes during differentiated activities
+  • Ticket Out the Door responses from Day 2
+  • Evidence of Tier 3 extended thinking
+
+B) WHAT WENT WELL (WWW):
+  • Tiered activities allow all pupils to access the lesson
+  • Real-life contexts engage pupils and build relevance
+  • Structured questioning moves pupils from LOTS to HOTS
+  • AfL visible at every stage — teacher has clear evidence of learning
+
+C) EVEN BETTER IF (EBI) — Way Forward:
+  • Adjust pacing based on exit ticket evidence
+  • Plan targeted support for LA pupils who did not meet Tier objectives
+  • Challenge HA pupils to present their extension work to the class
+  • Review vocabulary cards before the next related topic`;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// PRE-LOADED QUIZZES
+// ═══════════════════════════════════════════════════════════════
+
+function buildQuiz(t, yr) {
+  const qs = [
+    {
+      q: `Which of the following best describes ${t.subtopics[0]}?`,
+      opts: [
+        `It involves only one part of the topic`,
+        `It is a key concept in ${t.topic}`,
+        `It is not related to Year ${yr} Science`,
+        `It only applies in specific conditions`
+      ],
+      ans: 1
+    },
+    {
+      q: `In Year ${yr} Science, the main purpose of studying ${t.topic} is to:`,
+      opts: [
+        `Memorise facts without understanding`,
+        `Understand how it applies to real life`,
+        `Only pass the examination`,
+        `Copy from the textbook`
+      ],
+      ans: 1
+    },
+    {
+      q: `Which statement about ${t.subtopics[0]} is TRUE?`,
+      opts: [
+        `It has no importance in daily life`,
+        `It cannot be observed or measured`,
+        `It is part of ${t.theme}`,
+        `It is only studied at secondary school`
+      ],
+      ans: 2
+    },
+    {
+      q: `A pupil wants to investigate ${t.subtopics[0]}. The FIRST step should be to:`,
+      opts: [
+        `Write the conclusion immediately`,
+        `State a clear question or aim`,
+        `Buy expensive equipment`,
+        `Skip the planning stage`
+      ],
+      ans: 1
+    },
+    {
+      q: `Which of the following is the BEST example related to ${t.subtopics[t.subtopics.length-1]}?`,
+      opts: [
+        `An example not related to this topic`,
+        `A local Brunei everyday example`,
+        `Only a theoretical example`,
+        `A secondary school example`
+      ],
+      ans: 1
+    },
+    {
+      q: `The learning objective "${t.objectives[0]}" means pupils must be able to:`,
+      opts: [
+        `Simply name the topic`,
+        `${t.objectives[0]}`,
+        `Skip this and move on`,
+        `Only read about it`
+      ],
+      ans: 1
+    },
+    {
+      q: `HOTS question: How does understanding ${t.topic} help us in everyday life in Brunei?`,
+      opts: [
+        `It has no real-life connection`,
+        `It helps us make better decisions and understand the world around us`,
+        `It only helps scientists, not ordinary people`,
+        `It is only useful in examinations`
+      ],
+      ans: 1
+    },
+    {
+      q: `Which two subtopics in this unit are most closely connected?`,
+      opts: [
+        `${t.subtopics[0]} and ${t.subtopics[Math.min(1,t.subtopics.length-1)]}`,
+        `Unrelated topics from a different theme`,
+        `Topics from Year 4 only`,
+        `Topics from secondary school`
+      ],
+      ans: 0
+    },
+    {
+      q: `A classmate says: "We don't need to learn ${t.topic} because it is not useful." How would you respond?`,
+      opts: [
+        `Agree — it is not useful`,
+        `Disagree — it helps us understand the world and solve real problems`,
+        `Say nothing`,
+        `Change the topic`
+      ],
+      ans: 1
+    },
+    {
+      q: `Which theme does "${t.topic}" belong to in the Brunei Science Syllabus?`,
+      opts: [
+        `A completely different theme`,
+        `${t.theme}`,
+        `Physical Education`,
+        `Mathematics`
+      ],
+      ans: 1
+    },
+  ];
+  return qs;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// PRE-LOADED RESOURCES
+// ═══════════════════════════════════════════════════════════════
+
+function buildWorksheet(t, yr) {
+  return `╔══════════════════════════════════════════════════════╗
+  BRUNEI PRIMARY SCIENCE — YEAR ${yr} CLASSWORK WORKSHEET
+  Topic: ${t.topic}
+  Theme: ${t.theme}
+╚══════════════════════════════════════════════════════╝
+
+Name: ________________________________  Date: _____________
+Class: _______________________________  Teacher: ___________
+
+LEARNING OBJECTIVES:
+${t.objectives.slice(0,3).map((o,i)=>`  ${i+1}. ${o}`).join('\n')}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECTION A — Fill in the Blanks                        /5
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Word Bank: [ ${t.subtopics.join('  |  ')} ]
+
+1. ________________________ is one of the key ideas in this topic.
+
+2. When we study ${t.topic.replace(/\d+\.\d+\s*/,'')}, we need to understand ________________________.
+
+3. The main subtopics we are learning about are ________________________
+   and ________________________.
+
+4. This topic belongs to ________________________ in the Brunei Science Syllabus.
+
+5. One real-life example of this topic is ________________________.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECTION B — Label and Draw                            /4
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+[DIAGRAM SPACE]
+Draw and label a diagram related to: ${t.subtopics[0]}
+
+Labels to include: ___________________________________________
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECTION C — Short Answer Questions
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Easy ⭐
+1. State one fact you have learned about ${t.topic.replace(/\d+\.\d+\s*/,'')}.
+
+   ___________________________________________________________
+   ___________________________________________________________
+
+Medium ⭐⭐
+2. Explain in your own words: ${t.objectives[0]}
+
+   ___________________________________________________________
+   ___________________________________________________________
+   ___________________________________________________________
+
+Challenge ⭐⭐⭐
+3. How does this topic connect to real life in Brunei? Give ONE example
+   and explain why it is important.
+
+   ___________________________________________________________
+   ___________________________________________________________
+   ___________________________________________________________
+   ___________________________________________________________
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+REFLECT 💭
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+What did I learn today?
+___________________________________________________________
+___________________________________________________________
+
+What am I still wondering about?
+___________________________________________________________
+
+🔴 Not sure yet    🟡 Getting there    🟢 I understand it!  (Circle one)
+
+Total: _______ / 9       Teacher's comment: ________________`;
+}
+
+function buildNotes(t, yr) {
+  return `╔══════════════════════════════════════════════════════╗
+  YEAR ${yr} SCIENCE — STUDENT NOTES
+  Topic: ${t.topic}
+  Theme: ${t.theme}
+╚══════════════════════════════════════════════════════╝
+
+📌 WHAT WE ARE LEARNING:
+${t.objectives.map((o,i)=>`  ${i+1}. ${o}`).join('\n')}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📖 KEY VOCABULARY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+${t.subtopics.map(s=>`• ${s}\n  Definition: ___________________________________`).join('\n\n')}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📝 MAIN NOTES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+${t.subtopics.map((s,i)=>`${i+1}. ${s}
+   • This is a key subtopic in our unit.
+   • Key point: _____________________________________________
+   • Example from Brunei: ___________________________________
+   • Important because: _____________________________________`).join('\n\n')}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+💡 DID YOU KNOW?
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+This topic is part of ${t.theme}. Scientists and researchers
+in Brunei and around the world use knowledge of ${t.topic.replace(/\d+\.\d+\s*/,'')}
+every day to solve real problems and improve lives!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🗺️ MIND MAP — Complete this yourself!
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+                    [ ${t.topic.replace(/\d+\.\d+\s*/,'').toUpperCase()} ]
+                           |
+        ┌──────────────────┼──────────────────┐
+        |                  |                  |
+   [Subtopic 1]      [Subtopic 2]       [Subtopic 3]
+        |                  |                  |
+   (example)          (example)           (example)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✅ SUMMARY — What I must remember:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+${t.objectives.slice(0,3).map((o,i)=>`  ${['★','★★','★★★'][i]} ${o}`).join('\n')}`;
+}
+
+function buildPPT(t, yr) {
+  return `╔══════════════════════════════════════════════════════╗
+  POWERPOINT OUTLINE — Year ${yr} Science
+  Topic: ${t.topic}
+  Theme: ${t.theme}
+╚══════════════════════════════════════════════════════╝
+
+──────────────────────────────────────────
+SLIDE 1 — TITLE SLIDE
+──────────────────────────────────────────
+Title:   ${t.topic}
+Year:    ${yr}
+Theme:   ${t.theme}
+Visuals: Large, striking image related to ${t.subtopics[0]}
+         School logo + date
+Font:    Large bold title, contrasting background
+
+──────────────────────────────────────────
+SLIDE 2 — LEARNING OBJECTIVES
+──────────────────────────────────────────
+Header: "By the end of this lesson, I can..."
+Content (bullet points, one per click):
+${t.objectives.slice(0,3).map((o,i)=>`  ${i+1}. ${o}`).join('\n')}
+Tip: Use animation — reveal one objective at a time
+Visual: Traffic light icon (🔴🟡🟢) beside each objective
+
+──────────────────────────────────────────
+SLIDE 3 — STARTER ACTIVITY
+──────────────────────────────────────────
+Header: "What do you think? 🤔"
+Content:
+  • Show a mystery image or short video clip (2–3 mins)
+  • Question: "What is happening here? What do you already know?"
+  • Think–Pair–Share instruction on slide
+Video suggestion: Search YouTube for "${t.topic} primary science"
+
+──────────────────────────────────────────
+SLIDE 4 — KEY VOCABULARY
+──────────────────────────────────────────
+Header: "Words to Know 📖"
+Content: Display each key term with a simple definition:
+${t.subtopics.map(s=>`  • ${s}: [teacher adds definition here]`).join('\n')}
+Tip: Use a word cloud or flashcard style layout
+Animation: Reveal word → then definition → click to continue
+
+${t.subtopics.map((s,i)=>`──────────────────────────────────────────
+SLIDE ${5+i} — ${s.toUpperCase()}
+──────────────────────────────────────────
+Header: "${s}"
+Content:
+  • Main explanation (2–3 bullet points, simple language)
+  • Key fact or rule pupils must remember
+  • Local Brunei example or real-life connection
+  • [DIAGRAM or IMAGE: relevant diagram / photograph]
+Questioning: "Can you give another example?" / "Why is this important?"
+Tip: Keep text minimal — teacher explains verbally`).join('\n\n')}
+
+──────────────────────────────────────────
+SLIDE ${5+t.subtopics.length} — ACTIVITY INSTRUCTIONS
+──────────────────────────────────────────
+Header: "Your Task 📝"
+Content:
+  🔵 Tier 1 (LA): [Scaffolded task — word bank provided]
+  🟡 Tier 2 (MA): [Standard task — answer questions]
+  🔴 Tier 3 (HA): [Challenge — explain, evaluate, create]
+Timer: Show countdown timer (15–20 minutes)
+Tip: Keep instructions visible on screen throughout activity
+
+──────────────────────────────────────────
+SLIDE ${6+t.subtopics.length} — PLENARY AfL
+──────────────────────────────────────────
+Header: "Check Your Learning ✅"
+Content:
+  • Exit Ticket — 2 questions:
+      Q1 (LOTS): State / Name / List...
+      Q2 (HOTS): Explain / Compare / Evaluate...
+  • Traffic Light: 🔴 Not yet / 🟡 Nearly / 🟢 Got it!
+Tip: Pupils write on slips of paper — teacher collects
+
+──────────────────────────────────────────
+SLIDE ${7+t.subtopics.length} — SUMMARY
+──────────────────────────────────────────
+Header: "What We Learned Today 🌟"
+Content: Recap the 3 key points from the lesson
+  ★ ${t.objectives[0]}
+  ★ ${t.objectives[Math.min(1,t.objectives.length-1)]}
+  ★ ${t.objectives[Math.min(2,t.objectives.length-1)]}
+Animation: Reveal each point with a star ★
+
+──────────────────────────────────────────
+SLIDE ${8+t.subtopics.length} — HOMEWORK
+──────────────────────────────────────────
+Header: "Homework 🏠"
+Content:
+  • Task: Complete the homework sheet on ${t.subtopics[0]}
+  • Due: Next science lesson
+  • ⭐ Challenge: Find ONE real-life example and explain it
+  • Reminder: Bring your notebook / worksheet next lesson`;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// HOLIDAYS & WEEKS
+// ═══════════════════════════════════════════════════════════════
+
+const HOLIDAYS = [
+  {date:"2025-01-01",name:"New Year's Day"},
+  {date:"2025-01-29",name:"Chinese New Year"},
+  {date:"2025-02-23",name:"National Day"},
+  {date:"2025-03-31",name:"Nuzul Al-Quran"},
+  {date:"2025-05-01",name:"Royal Brunei Armed Forces Day"},
+  {date:"2025-05-31",name:"Hari Raya Aidilfitri (Day 1)"},
+  {date:"2025-06-01",name:"Hari Raya Aidilfitri (Day 2)"},
+  {date:"2025-07-15",name:"Sultan's Birthday"},
+  {date:"2025-08-07",name:"Hari Raya Aidiladha"},
+  {date:"2025-08-27",name:"Awal Muharram"},
+  {date:"2025-11-05",name:"Maulidur Rasul"},
+  {date:"2025-12-25",name:"Christmas Day"},
+];
+
+function weekDates(w){
+  const s=new Date(2025,0,6);
+  s.setDate(s.getDate()+(w-1)*7);
+  const e=new Date(s);e.setDate(s.getDate()+4);
+  const f=d=>d.toLocaleDateString('en-GB',{day:'2-digit',month:'short'});
+  return `${f(s)} – ${f(e)}`;
+}
+
+function holidayForWeek(w){
+  const s=new Date(2025,0,6);
+  s.setDate(s.getDate()+(w-1)*7);
+  const e=new Date(s);e.setDate(s.getDate()+4);
+  return HOLIDAYS.filter(h=>{const d=new Date(h.date);return d>=s&&d<=e;});
+}
+
+function topicForWeek(yr,w){
+  return SYLLABUS[yr].find(t=>t.weeks.includes(w))||null;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════════════════
+
+let STATE = {
+  page:'dashboard', year:4,
+  lessonTopic:null, quizTopic:null, quizAnswers:{}, quizRevealed:false,
+  resource:'worksheet', resourceTopic:null
+};
+
+function badge(txt,color='#4ecdc4'){
+  return `<span class="badge" style="background:${color}22;color:${color};border:1px solid ${color}44">${txt}</span>`;
+}
+
+function yearPills(activeYr, onClickPrefix){
+  return [4,5,6].map(y=>`<button class="year-pill${y===activeYr?' active':''}" onclick="${onClickPrefix}(${y})">${y===activeYr?'✓ ':''}Year ${y}</button>`).join('');
+}
+
+// ═══════════════════════════════════════════════════════════════
+// PAGE RENDERERS
+// ═══════════════════════════════════════════════════════════════
+
+function renderDashboard(){
+  const total = Object.values(SYLLABUS).flat().length;
+  const weeks6 = SYLLABUS[6].reduce((a,t)=>a+t.weeks.length,0);
+  return `
+  <div style="margin-bottom:28px">
+    <div class="section-label">WELCOME</div>
+    <div class="page-title">Brunei Primary Science <span style="color:#4ecdc4">Hub</span></div>
+    <div class="page-sub">Year 4 · 5 · 6 — Fully Offline · All Content Pre-Loaded</div>
+  </div>
+  <div class="grid-4" style="margin-bottom:22px">
+    ${[['📚','Total Topics',total,'#4ecdc4'],['🎓','Year Levels',3,'#ff6b9d'],['📝','Lesson Plans',total,'#ffd93d'],['❓','Quiz Questions',total*10,'#a8ff78']].map(([ic,lb,val,col])=>`
+    <div class="card" style="text-align:center">
+      <div style="font-size:28px;margin-bottom:4px">${ic}</div>
+      <div style="font-size:30px;font-weight:900;color:${col};font-family:'Playfair Display',serif">${val}</div>
+      <div style="font-size:11px;color:#7a9db5;margin-top:3px">${lb}</div>
+    </div>`).join('')}
+  </div>
+  <div class="grid-3" style="margin-bottom:20px">
+    ${[4,5,6].map(yr=>`
+    <div class="card topic-card" onclick="setYear(${yr});showPage('sow')">
+      <div class="section-label">YEAR</div>
+      <div style="font-size:44px;font-weight:900;color:#fff;font-family:'Playfair Display',serif;line-height:1">${yr}</div>
+      <div style="font-size:11px;color:#7a9db5;margin-top:6px">${SYLLABUS[yr].length} Topics · ${SYLLABUS[yr].reduce((a,t)=>a+t.weeks.length,0)} Weeks</div>
+      <div class="tag-row">
+        ${[...new Set(SYLLABUS[yr].map(t=>t.theme.split(':')[0]))].map(th=>badge(th)).join('')}
+      </div>
+    </div>`).join('')}
+  </div>
+  <div class="card">
+    <div style="font-size:11px;color:#4ecdc4;font-weight:700;letter-spacing:1px;margin-bottom:14px">QUICK START</div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn btn-primary" onclick="showPage('sow')">📅 Scheme of Work</button>
+      <button class="btn btn-primary" onclick="showPage('lesson')">📝 Lesson Plans</button>
+      <button class="btn btn-primary" onclick="showPage('quiz')">❓ Take a Quiz</button>
+      <button class="btn btn-primary" onclick="showPage('resources')">📚 Resources</button>
+    </div>
+    <div style="margin-top:16px;padding:14px;background:#0f2027;border-radius:8px;font-size:12px;color:#7a9db5;line-height:1.7">
+      💡 <strong style="color:#fff">Fully Offline App</strong> — All lesson plans, quizzes, worksheets, student notes and PowerPoint outlines are pre-loaded.<br>
+      No internet needed. Works on any laptop, tablet or PC.<br>
+      📲 <strong style="color:#4ecdc4">Install as an app:</strong> Click the install button in your browser address bar (Chrome/Edge).
+    </div>
+  </div>`;
+}
+
+function renderSow(){
+  const topics = SYLLABUS[STATE.year];
+  const totalWeeks = topics.reduce((a,t)=>a+t.weeks.length,0);
+  const isY6 = STATE.year===6;
+  return `
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;flex-wrap:wrap;gap:12px">
+    <div>
+      <div class="section-label">AUTO-GENERATED</div>
+      <div class="page-title">Scheme of Work — Year ${STATE.year}</div>
+      <div class="page-sub">2025 Academic Year · Brunei Primary Science Syllabus · CDD</div>
+    </div>
+    <div style="display:flex;gap:8px">${yearPills(STATE.year,'setYear')}</div>
+  </div>
+  <div style="overflow-x:auto">
+    <table>
+      <thead><tr>
+        <th>Week</th><th>Dates</th>${isY6?'<th>Theme</th>':''}
+        <th>Topic / Sub-topic</th><th>Learning Objectives</th><th>Notes</th>
+      </tr></thead>
+      <tbody>
+        ${Array.from({length:totalWeeks},(_,i)=>i+1).map(w=>{
+          const t=topicForWeek(STATE.year,w);
+          const hols=holidayForWeek(w);
+          return `<tr style="${hols.length?'background:#1a0f2e':''}" >
+            <td style="color:#4ecdc4;font-weight:700">${w}</td>
+            <td style="color:#a0c4d8;white-space:nowrap">${weekDates(w)}</td>
+            ${isY6?`<td style="color:#ffd93d;font-size:11px">${t?t.theme:'—'}</td>`:''}
+            <td><strong style="color:#fff">${t?t.topic:'—'}</strong>${t?`<div style="margin-top:4px">${t.subtopics.map(s=>`<div style="color:#7a9db5;font-size:11px">• ${s}</div>`).join('')}</div>`:''}</td>
+            <td style="color:#7a9db5">${t?t.objectives.map(o=>`<div style="margin-bottom:2px">✓ ${o}</div>`).join(''):'—'}</td>
+            <td>${hols.map(h=>badge(h.name,'#ff6b9d')).join(' ')}</td>
+          </tr>`;
+        }).join('')}
+      </tbody>
+    </table>
+  </div>
+  <div class="tag-row" style="margin-top:14px">
+    ${badge('🔴 Public Holiday','#ff6b9d')}
+    ${badge('✅ BTS-TPA 2.0 Aligned')}
+    ${badge('📋 Lesson Scrutiny 2025','#ffd93d')}
+  </div>`;
+}
+
+function renderLesson(){
+  const topics = SYLLABUS[STATE.year];
+  if(!STATE.lessonTopic){
+    return `
+    <div style="margin-bottom:22px">
+      <div class="section-label">PRE-LOADED</div>
+      <div class="page-title">Lesson Plans</div>
+      <div class="page-sub">2-Day lesson plans for every topic — BTS-TPA 2.0 · Grade 4–5 Quality</div>
+    </div>
+    <div style="display:flex;gap:8px;margin-bottom:18px">${yearPills(STATE.year,'setYearLesson')}</div>
+    <div style="font-size:11px;color:#7a9db5;letter-spacing:1px;margin-bottom:12px">SELECT A TOPIC:</div>
+    <div class="grid-2">
+      ${topics.map((t,i)=>`
+      <div class="card topic-card" onclick="selectLesson(${i})">
+        <div style="font-size:10px;color:#ffd93d;letter-spacing:1px;margin-bottom:5px">${t.theme}</div>
+        <div style="font-weight:700;color:#fff;font-size:13px;margin-bottom:7px">${t.topic}</div>
+        <div style="font-size:11px;color:#7a9db5;margin-bottom:8px">${t.subtopics.map(s=>`• ${s}`).join('<br>')}</div>
+        <div class="tag-row">
+          ${badge('Weeks '+t.weeks[0]+'–'+t.weeks[t.weeks.length-1])}
+          ${badge('AfL','#ff6b9d')}
+          ${badge('HOTS','#ffd93d')}
+          ${badge('Tiered','#a8ff78')}
+        </div>
+      </div>`).join('')}
+    </div>`;
+  }
+  const t = topics[STATE.lessonTopic];
+  const content = buildLesson(t, STATE.year);
+  return `
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap">
+    <button class="btn btn-ghost" onclick="backLesson()">← Back</button>
+    <div>
+      <span style="color:#ffd93d;font-size:11px">${t.theme}</span>
+      <span style="color:#fff;font-weight:700;font-size:14px;margin-left:8px">${t.topic}</span>
+      <span style="color:#7a9db5;font-size:11px;margin-left:6px">Year ${STATE.year}</span>
+    </div>
+    <div style="flex:1"></div>
+    <button class="btn btn-primary no-print" onclick="window.print()">🖨️ Print</button>
+  </div>
+  <div class="tag-row" style="margin-bottom:14px">
+    ${badge('2-Day Plan')}${badge('AfL','#ff6b9d')}${badge('Differentiated','#ffd93d')}
+    ${badge('HOTS','#a8ff78')}${badge('BTS-TPA 2.0','#ff6b9d')}
+  </div>
+  <div class="card scrollable">
+    <pre class="lesson-content">${content}</pre>
+
+  </div>`;
+}
+
+function renderQuiz(){
+const topics = SYLLABUS[STATE.year];
+if(!STATE.quizTopic && STATE.quizTopic!==0){
+return ` <div style="margin-bottom:22px"> <div class="section-label">PRE-LOADED</div> <div class="page-title">Quiz</div> <div class="page-sub">10 questions per topic — MCQ with instant answers</div> </div> <div style="display:flex;gap:8px;margin-bottom:18px">${yearPills(STATE.year,'setYearQuiz')}</div> <div style="font-size:11px;color:#7a9db5;letter-spacing:1px;margin-bottom:12px">SELECT A TOPIC TO START THE QUIZ:</div> <div class="grid-2"> ${topics.map((t,i)=>`
+<div class="card topic-card" onclick="selectQuiz(${i})">
+<div style="font-size:10px;color:#ffd93d;margin-bottom:4px">${t.theme}</div>
+<div style="font-weight:700;color:#fff;font-size:13px;margin-bottom:6px">${t.topic}</div>
+<div class="tag-row">${badge(‘10 Questions’)}${badge(‘MCQ’,’#ff6b9d’)}</div>
+</div>`).join('')} </div>`;
+}
+const t = topics[STATE.quizTopic];
+const qs = buildQuiz(t, STATE.year);
+const answered = Object.keys(STATE.quizAnswers).length;
+const score = STATE.quizRevealed
+? Object.entries(STATE.quizAnswers).filter(([qi,ai])=>parseInt(ai)===qs[qi].ans).length
+: null;
+return `
+
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap">
+    <button class="btn btn-ghost" onclick="backQuiz()">← Topics</button>
+    <div>
+      <div style="color:#ffd93d;font-size:10px">${t.theme}</div>
+      <strong style="color:#fff">${t.topic}</strong>
+      <span style="color:#7a9db5;font-size:11px;margin-left:6px">Year ${STATE.year} · 10 Questions</span>
+    </div>
+    <div style="flex:1"></div>
+    <button class="btn btn-primary no-print" onclick="window.print()">🖨️ Print</button>
+  </div>
+  <div class="card" style="margin-bottom:14px;padding:12px 16px">
+    <div style="display:flex;align-items:center;gap:16px">
+      <div style="font-size:12px;color:#7a9db5">Progress: <strong style="color:#fff">${answered}/10</strong></div>
+      ${STATE.quizRevealed?`<div style="font-size:14px;font-weight:700;color:${score>=7?'#a8ff78':score>=5?'#ffd93d':'#ff6b9d'}">Score: ${score}/10 ${score>=7?'🌟':score>=5?'👍':'Keep trying!'}</div>`:''}
+      <div class="progress-bar" style="flex:1"><div class="progress-fill" style="width:${answered*10}%"></div></div>
+      ${!STATE.quizRevealed&&answered===10?`<button class="btn btn-primary" onclick="revealQuiz()">✅ Check Answers</button>`:''}
+      ${STATE.quizRevealed?`<button class="btn btn-ghost" onclick="resetQuiz()">🔄 Try Again</button>`:''}
+    </div>
+  </div>
+  ${qs.map((q,qi)=>{
+    const chosen = STATE.quizAnswers[qi]!==undefined ? parseInt(STATE.quizAnswers[qi]) : null;
+    return `
+    <div class="quiz-q">
+      <div class="q-num">QUESTION ${qi+1} OF 10${qi<4?' · LOTS':qi<7?' · MEDIUM':' · HOTS ⭐'}</div>
+      <div class="q-text">${q.q}</div>
+      ${q.opts.map((opt,oi)=>{
+        let cls='quiz-opt';
+        if(STATE.quizRevealed){
+          if(oi===q.ans) cls+=' reveal';
+          else if(chosen===oi&&oi!==q.ans) cls+=' wrong';
+        } else if(chosen===oi) cls+=' correct';
+        return `<div class="${cls}" onclick="${STATE.quizRevealed?'':'selectAnswer('+qi+','+oi+')'}">${['A','B','C','D'][oi]}) ${opt}${STATE.quizRevealed&&oi===q.ans?' ✅':''}</div>`;
+      }).join('')}
+    </div>`;
+  }).join('')}`;
+}
+
+function renderResources(){
+const topics = SYLLABUS[STATE.year];
+const types=[
+{key:‘worksheet’,label:‘📋 Classwork Worksheet’,color:’#4ecdc4’},
+{key:‘notes’,label:‘📖 Student Notes’,color:’#ffd93d’},
+{key:‘ppt’,label:‘📊 PowerPoint Outline’,color:’#a8ff78’},
+];
+if(!STATE.resourceTopic && STATE.resourceTopic!==0){
+return ` <div style="margin-bottom:22px"> <div class="section-label">PRE-LOADED</div> <div class="page-title">Resources</div> <div class="page-sub">Worksheets · Student Notes · PowerPoint Outlines — ready to print</div> </div> <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap"> <div style="display:flex;gap:6px">${yearPills(STATE.year,'setYearRes')}</div> <div style="display:flex;gap:6px"> ${types.map(tp=>`<button class="year-pill${STATE.resource===tp.key?' active':''}" style="${STATE.resource===tp.key?'border-color:'+tp.color+';background:'+tp.color+';':''}" onclick="setResType('${tp.key}')">${tp.label}</button>`).join('')} </div> </div> <div style="font-size:11px;color:#7a9db5;letter-spacing:1px;margin-bottom:12px">SELECT A TOPIC:</div> <div class="grid-3"> ${topics.map((t,i)=>`
+<div class="card topic-card" onclick="selectResource(${i})">
+<div style="font-size:10px;color:#ffd93d;margin-bottom:4px">${t.theme}</div>
+<div style="font-weight:700;color:#fff;font-size:13px;margin-bottom:5px">${t.topic}</div>
+<div style="font-size:11px;color:#7a9db5">Weeks ${t.weeks[0]}–${t.weeks[t.weeks.length-1]}</div>
+</div>`).join('')} </div>`;
+}
+const t = topics[STATE.resourceTopic];
+const content = STATE.resource===‘worksheet’ ? buildWorksheet(t,STATE.year)
+: STATE.resource===‘notes’ ? buildNotes(t,STATE.year)
+: buildPPT(t,STATE.year);
+const typeLabel = types.find(tp=>tp.key===STATE.resource)?.label||’’;
+return `
+
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap">
+    <button class="btn btn-ghost" onclick="backResource()">← Back</button>
+    <div>
+      <span style="color:#ffd93d;font-size:11px">${t.theme}</span>
+      <strong style="color:#fff;margin-left:8px">${t.topic}</strong>
+      <span style="color:#7a9db5;font-size:11px;margin-left:6px">${typeLabel}</span>
+    </div>
+    <div style="flex:1"></div>
+    <button class="btn btn-primary no-print" onclick="window.print()">🖨️ Print</button>
+    <button class="btn" style="background:#ffd93d22;border:1px solid #ffd93d44;color:#ffd93d" onclick="downloadTxt('${encodeURIComponent(t.topic)}')">⬇️ Download</button>
+  </div>
+  <div class="card scrollable">
+    <pre class="lesson-content">${content}</pre>
+  </div>`;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// ACTIONS
+// ═══════════════════════════════════════════════════════════════
+
+function showPage(p){
+STATE.page=p;
+document.querySelectorAll(’.nav-btn’).forEach(b=>b.classList.remove(‘active’));
+const map={dashboard:0,sow:1,lesson:2,quiz:3,resources:4};
+document.querySelectorAll(’.nav-btn’)[map[p]]?.classList.add(‘active’);
+render();
+}
+
+function setYear(y){ STATE.year=y; render(); }
+function setYearLesson(y){ STATE.year=y; STATE.lessonTopic=null; render(); }
+function setYearQuiz(y){ STATE.year=y; STATE.quizTopic=null; STATE.quizAnswers={}; STATE.quizRevealed=false; render(); }
+function setYearRes(y){ STATE.year=y; STATE.resourceTopic=null; render(); }
+function setResType(k){ STATE.resource=k; STATE.resourceTopic=null; render(); }
+
+function selectLesson(i){ STATE.lessonTopic=i; render(); }
+function backLesson(){ STATE.lessonTopic=null; render(); }
+
+function selectQuiz(i){ STATE.quizTopic=i; STATE.quizAnswers={}; STATE.quizRevealed=false; render(); }
+function backQuiz(){ STATE.quizTopic=null; render(); }
+function selectAnswer(qi,ai){ if(STATE.quizRevealed)return; STATE.quizAnswers[qi]=ai; render(); }
+function revealQuiz(){ STATE.quizRevealed=true; render(); }
+function resetQuiz(){ STATE.quizAnswers={}; STATE.quizRevealed=false; render(); }
+
+function selectResource(i){ STATE.resourceTopic=i; render(); }
+function backResource(){ STATE.resourceTopic=null; render(); }
+
+function downloadTxt(encodedTitle){
+const t = SYLLABUS[STATE.year][STATE.resourceTopic];
+const content = STATE.resource===‘worksheet’ ? buildWorksheet(t,STATE.year)
+: STATE.resource===‘notes’ ? buildNotes(t,STATE.year)
+: buildPPT(t,STATE.year);
+const b=new Blob([content],{type:‘text/plain’});
+const a=document.createElement(‘a’);
+a.href=URL.createObjectURL(b);
+a.download=decodeURIComponent(encodedTitle).replace(/[^a-z0-9]/gi,’_’)+’.txt’;
+a.click();
+}
+
+function render(){
+const el = document.getElementById(‘main-content’);
+if(STATE.page===‘dashboard’) el.innerHTML=renderDashboard();
+else if(STATE.page===‘sow’) el.innerHTML=renderSow();
+else if(STATE.page===‘lesson’) el.innerHTML=renderLesson();
+else if(STATE.page===‘quiz’) el.innerHTML=renderQuiz();
+else if(STATE.page===‘resources’) el.innerHTML=renderResources();
+}
+
+// ═══════════════════════════════════════════════════════════════
+// PWA — Install Prompt
+// ═══════════════════════════════════════════════════════════════
+
+let deferredPrompt;
+window.addEventListener(‘beforeinstallprompt’,e=>{
+e.preventDefault();
+deferredPrompt=e;
+document.getElementById(‘install-bar’).style.display=‘flex’;
+});
+function installApp(){
+if(deferredPrompt){
+deferredPrompt.prompt();
+deferredPrompt.userChoice.then(()=>{
+deferredPrompt=null;
+document.getElementById(‘install-bar’).style.display=‘none’;
+});
+}
+}
+
+// Register Service Worker for offline caching
+if(‘serviceWorker’ in navigator){
+const swCode=`const CACHE='sciteach-v1'; const URLS=['/']; self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(URLS)))); self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).catch(()=>caches.match('/')))));`;
+const blob=new Blob([swCode],{type:‘application/javascript’});
+const url=URL.createObjectURL(blob);
+navigator.serviceWorker.register(url).catch(()=>{});
+}
+
+// Boot
+render();
+</script>
+
+</body>
+</html>
